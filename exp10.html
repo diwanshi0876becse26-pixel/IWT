@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="College student portal for courses, notices and feedback">
+
+    <title>College Student Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: white;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #245b8f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #e8f3fa;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #245b8f;
+            text-decoration: none;
+            margin: 10px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: teal;
+            text-decoration: underline;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid orange;
+            outline-offset: 3px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section, article {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #245b8f;
+        }
+
+        h3 {
+            color: teal;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #245b8f;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #777777;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #245b8f;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: teal;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        footer {
+            background-color: #245b8f;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: white;
+            color: black;
+            padding: 10px;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            z-index: 10;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: block;
+                margin: 8px;
+            }
+
+            main {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>College Student Portal</h1>
+        <p>Welcome to your student dashboard</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#courses">My Courses</a>
+        <a href="#notices">Announcements</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+
+        <section id="home" aria-labelledby="home-heading">
+            <h2 id="home-heading">Student Dashboard</h2>
+            <p>Welcome, Student!</p>
+            <p>Attendance: 91%</p>
+            <p>Pending Assignments: 3</p>
+
+            <button type="button" onclick="showMessage()">
+                View Profile
+            </button>
+
+            <p id="profile-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="courses" aria-labelledby="courses-heading">
+            <h2 id="courses-heading">My Courses</h2>
+
+            <article>
+                <h3>Programming in C</h3>
+                <p>Learn programming fundamentals.</p>
+            </article>
+
+            <article>
+                <h3>Web Technology</h3>
+                <p>Learn HTML, CSS and JavaScript.</p>
+            </article>
+
+            <article>
+                <h3>Engineering Mathematics</h3>
+                <p>Study calculus and mathematical concepts.</p>
+            </article>
+        </section>
+
+        <section id="notices" aria-labelledby="notices-heading">
+            <h2 id="notices-heading">Announcements</h2>
+
+            <article>
+                <h3>Examination Notice</h3>
+                <p>Check the official college notice board for examination dates.</p>
+            </article>
+
+            <article>
+                <h3>Library Update</h3>
+                <p>Please follow the latest library schedule.</p>
+            </article>
+        </section>
+
+        <section id="feedback" aria-labelledby="feedback-heading">
+            <h2 id="feedback-heading">Feedback Form</h2>
+
+            <form id="feedbackForm">
+
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name"
+                       minlength="2" maxlength="60"
+                       autocomplete="name" required>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email"
+                       autocomplete="email" required>
+
+                <label for="topic">Feedback Topic:</label>
+                <select id="topic" name="topic" required>
+                    <option value="">Select a topic</option>
+                    <option value="courses">Courses</option>
+                    <option value="facilities">College Facilities</option>
+                    <option value="website">Website</option>
+                </select>
+
+                <label for="comments">Your Feedback:</label>
+                <textarea id="comments" name="comments"
+                          rows="5" minlength="10"
+                          maxlength="1000" required></textarea>
+
+                <button type="submit">Submit Feedback</button>
+
+                <p id="message" role="status"
+                   aria-live="polite" aria-atomic="true"></p>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 College Student Portal</p>
+    </footer>
+
+    <script>
+        function showMessage() {
+            document.getElementById("profile-message").textContent =
+                "Profile feature is a demonstration.";
+        }
+
+        const form = document.getElementById("feedbackForm");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                message.textContent =
+                    "Please complete all fields correctly.";
+                return;
+            }
+
+            const studentName =
+                document.getElementById("name").value.trim();
+
+            message.textContent =
+                "Thank you, " + studentName +
+                "! Your feedback was recorded in this demo.";
+
+            form.reset();
+        });
+
+        form.addEventListener("reset", function() {
+            message.textContent = "";
+        });
+    </script>
+
+</body>
+</html>

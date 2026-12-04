@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: white;
+        }
+
+        h1 {
+            color: blue;
+            text-align: center;
+        }
+
+        h2 {
+            color: teal;
+        }
+
+        form {
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+        }
+
+        button {
+            padding: 6px 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>College Student Registration Form</h1>
+
+    <p style="text-align:center;">
+        Please fill in your details to register.
+    </p>
+
+    <form>
+
+        <h2>Personal Details</h2>
+
+        <b>Full Name:</b><br>
+        <input type="text" name="name"
+               placeholder="Enter your full name" required>
+        <br><br>
+
+        <b>Email:</b><br>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+        <br><br>
+
+        <b>Phone Number:</b><br>
+        <input type="tel" name="phone"
+               placeholder="Enter phone number">
+        <br><br>
+
+        <b>Date of Birth:</b><br>
+        <input type="date" name="dob">
+        <br><br>
+
+        <b>Password:</b><br>
+        <input type="password" name="password"
+               minlength="8" required>
+        <br><br>
+
+        <h2>Other Details</h2>
+
+        <b>Gender:</b><br>
+
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        <br><br>
+
+        <b>Select Course:</b><br>
+
+        <select name="course" required>
+            <option value="">-- Select Course --</option>
+            <option value="CSE">B.E. Computer Science</option>
+            <option value="IT">B.Tech Information Technology</option>
+            <option value="AIML">B.Tech AI and ML</option>
+            <option value="ECE">B.Tech Electronics</option>
+        </select>
+        <br><br>
+
+        <b>Areas of Interest:</b><br>
+
+        <input type="checkbox" name="interest" value="Coding"> Coding
+        <input type="checkbox" name="interest" value="Sports"> Sports
+        <input type="checkbox" name="interest" value="Music"> Music
+        <br><br>
+
+        <b>Address:</b><br>
+
+        <textarea name="address" rows="4" cols="30"
+                  placeholder="Enter your address"></textarea>
+        <br><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Clear Form</button>
+
+    </form>
+
+</body>
+</html>
