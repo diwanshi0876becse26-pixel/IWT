@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Client-Server Architecture</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            background-color: #24476b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            width: 85%;
+            margin: 25px auto;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            color: #24476b;
+        }
+
+        .diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background-color: #e6f0fa;
+            border: 2px solid #24476b;
+            padding: 20px;
+            width: 180px;
+            text-align: center;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: #24476b;
+            text-align: center;
+        }
+
+        button {
+            background-color: #24476b;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #16324f;
+        }
+
+        #output {
+            background-color: #eeeeee;
+            padding: 12px;
+            margin-top: 15px;
+            min-height: 50px;
+            white-space: pre-wrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Client-Server Architecture</h1>
+
+    <div class="container">
+        <h2>Introduction</h2>
+        <p>
+            Client-Server Architecture is a network model in which a client
+            requests information or services from a server. The server
+            receives the request, processes it and sends a response back
+            to the client.
+        </p>
+
+        <h2>Working of Client-Server Architecture</h2>
+        <div class="diagram">
+            <div class="box">
+                <h3>Client</h3>
+                <p>Web Browser</p>
+                <p>Sends Request</p>
+            </div>
+
+            <div class="arrow">
+                Request &rarr;<br>
+                &larr; Response
+            </div>
+
+            <div class="box">
+                <h3>Server</h3>
+                <p>Web Server</p>
+                <p>Processes Request</p>
+            </div>
+        </div>
+
+        <h2>Steps Involved</h2>
+        <ol>
+            <li>The user opens a website in a web browser.</li>
+            <li>The browser sends an HTTP request to the server.</li>
+            <li>The server receives and processes the request.</li>
+            <li>The server sends an HTTP response to the browser.</li>
+            <li>The browser displays the received information.</li>
+        </ol>
+
+        <h2>HTTP Request and Response</h2>
+        <p>
+            Click the button to send a GET request to a test server.
+            To observe the request and response, open Browser Developer Tools
+            by pressing F12 and select the Network tab.
+        </p>
+
+        <button onclick="getData()">Send HTTP Request</button>
+
+        <div id="output">The server response will appear here.</div>
+    </div>
+
+    <footer>
+        Client-Server Architecture | Introduction to Web Technologies
+    </footer>
+
+    <script>
+        function getData() {
+            var output = document.getElementById("output");
+            output.innerHTML = "Sending request...";
+
+            fetch("https://jsonplaceholder.typicode.com/posts/1")
+                .then(function(response) {
+                    if (!response.ok) {
+                        throw new Error("Request failed: " + response.status);
+                    }
+                    return response.json();
+                })
+                .then(function(data) {
+                    output.innerHTML =
+                        "HTTP Request: GET\n" +
+                        "HTTP Status: 200 OK\n\n" +
+                        "Server Response:\n" +
+                        "Title: " + data.title + "\n" +
+                        "Body: " + data.body;
+                })
+                .catch(function(error) {
+                    output.innerHTML = "Error: " + error.message;
+                });
+        }
+    </script>
+
+</body>
+</html>
